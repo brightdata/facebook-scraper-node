@@ -128,7 +128,7 @@ of raw rows. This package is ESM, so use `import`, not `require`. `scrape`
 never rejects for one bad page; check `ok` before reading `posts`:
 
 ```javascript
-import { scrape } from "@brightdata/facebook-scraper-node";
+import { scrape } from "@brightdata/facebook-scraper";
 
 for (const outcome of await scrape(["Meta", "zzqqxx-no-such-page-404"], { limit: 1 })) {
   if (outcome.ok) {
@@ -186,7 +186,7 @@ input the API accepts in the same options object, named as the API names it:
 ### Scrape Facebook page posts from several pages in one job
 
 ```javascript
-import { pagePosts } from "@brightdata/facebook-scraper-node";
+import { pagePosts } from "@brightdata/facebook-scraper";
 
 const urls = ["https://www.facebook.com/Meta", "https://www.facebook.com/Microsoft"];
 for (const post of await pagePosts(urls, { limit: 1 })) {
@@ -205,7 +205,7 @@ Public groups only. The records name the people who posted; this prints the
 group and the counts.
 
 ```javascript
-import { groupPosts } from "@brightdata/facebook-scraper-node";
+import { groupPosts } from "@brightdata/facebook-scraper";
 
 for (const post of await groupPosts("https://www.facebook.com/groups/532855527252024", { limit: 2 })) {
   console.log(post.group_name.slice(0, 40), post.group_members, post.date_posted, post.num_comments);
@@ -220,7 +220,7 @@ Jobs, Work and Vacancies in Cape Town an 238700 2026-11-03T18:48:29.000Z 0
 ### Scrape a Facebook post by URL
 
 ```javascript
-import { posts } from "@brightdata/facebook-scraper-node";
+import { posts } from "@brightdata/facebook-scraper";
 
 const url = "https://www.facebook.com/Meta/posts/pfbid0evGHWPACd3JninWg3j3nucQjdFxoHWwJSPgFXKjZXaUiU8MctREDPRZZsAps6CGwl";
 const [post] = await posts(url);
@@ -239,7 +239,7 @@ Billed per comment, so check `num_comments` on the post first. The limit
 goes to the API as `limit_records`.
 
 ```javascript
-import { comments } from "@brightdata/facebook-scraper-node";
+import { comments } from "@brightdata/facebook-scraper";
 
 const url = "https://www.facebook.com/Meta/posts/pfbid0evGHWPACd3JninWg3j3nucQjdFxoHWwJSPgFXKjZXaUiU8MctREDPRZZsAps6CGwl";
 const rows = await comments(url, { limit: 3 });
@@ -253,7 +253,7 @@ console.log(rows.length, "comments; first:", rows[0].date_created, rows[0].num_l
 ### Scrape Facebook reels from a page
 
 ```javascript
-import { reels } from "@brightdata/facebook-scraper-node";
+import { reels } from "@brightdata/facebook-scraper";
 
 for (const reel of await reels("https://www.facebook.com/Meta", { limit: 2 })) {
   console.log(reel.date_posted, reel.video_view_count, "views", reel.url);
@@ -268,7 +268,7 @@ for (const reel of await reels("https://www.facebook.com/Meta", { limit: 2 })) {
 ### Scrape Facebook page data
 
 ```javascript
-import { pages } from "@brightdata/facebook-scraper-node";
+import { pages } from "@brightdata/facebook-scraper";
 
 const [page] = await pages("https://www.facebook.com/Meta");
 console.log(page.page_name, page.followers, "followers,", page.primary_category);
@@ -283,7 +283,7 @@ Meta 106000000 followers, Company
 Public profile details only, what a logged-out visitor sees.
 
 ```javascript
-import { profiles } from "@brightdata/facebook-scraper-node";
+import { profiles } from "@brightdata/facebook-scraper";
 
 const [profile] = await profiles("https://www.facebook.com/zuck");
 console.log(profile.name, "|", profile.city);
@@ -300,7 +300,7 @@ return an error row, "Reviews not found" or a dead page, instead of zero rows.
 This prints the verdicts, not the reviewers.
 
 ```javascript
-import { reviews } from "@brightdata/facebook-scraper-node";
+import { reviews } from "@brightdata/facebook-scraper";
 
 for (const review of await reviews("https://www.facebook.com/TheGarden/reviews/", { limit: 3 })) {
   console.log(review.company_name, review.review_time, "recommends:", review.recommends);
@@ -316,7 +316,7 @@ Madison Square Garden 2026-10-19T22:29:17.000Z recommends: false
 ### Scrape Facebook Marketplace listings
 
 ```javascript
-import { marketplaceSearch } from "@brightdata/facebook-scraper-node";
+import { marketplaceSearch } from "@brightdata/facebook-scraper";
 
 for (const item of await marketplaceSearch("bicycle", "New York", { limit: 3 })) {
   if (!item.error) {
@@ -341,7 +341,7 @@ such as `https://www.facebook.com/marketplace/category/vehicles`, and
 Pass the venue page's `/events` URL. The bare page URL finds no events.
 
 ```javascript
-import { eventsByVenue } from "@brightdata/facebook-scraper-node";
+import { eventsByVenue } from "@brightdata/facebook-scraper";
 
 for (const event of await eventsByVenue("https://www.facebook.com/TheGarden/events", { limit: 3 })) {
   console.log(event.event_date, event.title);
@@ -361,7 +361,7 @@ check the titles it returns.
 ### Scrape the Facebook Ad Library
 
 ```javascript
-import { adsSearch } from "@brightdata/facebook-scraper-node";
+import { adsSearch } from "@brightdata/facebook-scraper";
 
 for (const ad of await adsSearch("coffee", { country: "US", limit: 3 })) {
   if (!ad.error) {
@@ -389,7 +389,7 @@ Trigger, keep the snapshot id, fetch when ready. Snapshots stay downloadable
 for 30 days.
 
 ```javascript
-import { PAGES, fetchSnapshot, status, trigger } from "@brightdata/facebook-scraper-node";
+import { PAGES, fetchSnapshot, status, trigger } from "@brightdata/facebook-scraper";
 
 const snapshot = await trigger(PAGES, [{ url: "https://www.facebook.com/Microsoft" }]);
 console.log("snapshot:", snapshot);

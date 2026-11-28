@@ -156,7 +156,7 @@ jobs:
           set -o pipefail
           node - <<'JS' | tee -a "$GITHUB_STEP_SUMMARY"
           import assert from "node:assert/strict";
-          import { PAGES, fetchSnapshot, status, trigger } from "@brightdata/facebook-scraper-node";
+          import { PAGES, fetchSnapshot, status, trigger } from "@brightdata/facebook-scraper";
 
           const sid = await trigger(PAGES, [{ url: "https://www.facebook.com/Microsoft" }]);
           let state;
